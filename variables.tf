@@ -793,3 +793,15 @@ variable "extended_zone" {
   type        = string
   default     = null
 }
+
+variable "enable_symmetric_routing" {
+  description = "Enable symmetric routing on the spoke gateway. Only available for AWS and Azure (and related cloud types). When left unset, the current setting on the gateway is kept."
+  type        = bool
+  default     = null
+}
+
+variable "route_tables" {
+  description = "Managed route tables for the spoke VPC/VNet route programming (learned/transit routes). AWS: route table IDs (for example rtb-123abc). Azure: \"<route_table_name>:<resource_group_name>\". Only available for AWS and Azure (and related cloud types). Set to an empty list to clear a selective configuration. When left unset, the current setting on the gateway is kept."
+  type        = list(string)
+  default     = null
+}

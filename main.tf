@@ -88,6 +88,8 @@ resource "aviatrix_spoke_gateway" "default" {
   enable_monitor_gateway_subnets        = var.enable_monitor_gateway_subnets
   disable_route_propagation             = var.disable_route_propagation
   enable_global_vpc                     = var.enable_global_vpc
+  enable_symmetric_routing              = var.enable_symmetric_routing
+  route_tables                          = var.route_tables
   enable_gro_gso                        = var.enable_gro_gso
   enable_vpc_dns_server                 = var.enable_vpc_dns_server
   enable_jumbo_frame                    = var.enable_jumbo_frame

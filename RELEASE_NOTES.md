@@ -6,6 +6,12 @@ A new variable `extended_zone` has been added, to deploy the spoke gateways (pri
 
 Creating the VNet in an extended zone with this module is not supported yet, as the `aviatrix_vpc` resource only supports this from provider 11.0. For now, create the VNet outside of the module in the extended zone and set `use_existing_vpc` to `true`. See the `azure_existing_vnet_extended_zone` example.
 
+### Add support for symmetric routing
+A new variable `enable_symmetric_routing` has been added to enable symmetric routing on the spoke gateway (AWS and Azure). The default is `null`, which keeps the current setting on the gateway, so existing deployments are unaffected. Requires provider 10.2.0 or higher.
+
+### Add support for managed route tables
+A new variable `route_tables` has been added to configure the managed route tables of the spoke gateway (AWS and Azure). The default is `null`, which keeps the current setting on the gateway. Set it to an empty list to clear a selective configuration. This is separate from `transit_gw_route_tables`, which configures the route tables on the transit attachment.
+
 ### Align with controller and provider 10.2
 This module has been updated to align with the Aviatrix Controller and Terraform provider version 10.2.x.
 
