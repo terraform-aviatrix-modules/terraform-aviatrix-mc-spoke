@@ -788,4 +788,8 @@ variable "private_route_table_config" {
   nullable    = false
 }
 
-
+variable "extended_zone" {
+  description = "Azure Extended Zone to deploy the spoke gateways in (primary and HA), for example \"perth\". Only available for Azure, Azure Gov and Azure China. Note: this module can not create the VNet in an extended zone yet. Create the VNet outside of the module, in the extended zone, and set use_existing_vpc to true."
+  type        = string
+  default     = null
+}

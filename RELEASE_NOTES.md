@@ -1,5 +1,14 @@
 # terraform-aviatrix-mc-spoke release notes
 
+## 10.2.0
+### Add support for Azure Extended Zones
+A new variable `extended_zone` has been added, to deploy the spoke gateways (primary, HA and any additional gateways) in an Azure Extended Zone. The value is passed through to the spoke gateways.
+
+Creating the VNet in an extended zone with this module is not supported yet, as the `aviatrix_vpc` resource only supports this from provider 11.0. For now, create the VNet outside of the module in the extended zone and set `use_existing_vpc` to `true`. See the `azure_existing_vnet_extended_zone` example.
+
+### Align with controller and provider 10.2
+This module has been updated to align with the Aviatrix Controller and Terraform provider version 10.2.x.
+
 ## 10.1.0
 ### Support for controller/provider 10.1
 This release aligns the module with Aviatrix Controller version 10.1 and Aviatrix Terraform provider version 10.1.0.

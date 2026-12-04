@@ -1,4 +1,6 @@
 # Aviatrix Spoke VPC
+# Note: extended_zone is not passed to this aviatrix_vpc resource yet, as the provider only supports it from 11.0.
+# Until then, create the VNet outside of this module in the extended zone and set use_existing_vpc to true.
 resource "aviatrix_vpc" "default" {
   count                = var.use_existing_vpc ? 0 : 1
   cloud_type           = local.cloud_type
@@ -56,6 +58,7 @@ resource "aviatrix_spoke_gateway" "default" {
   account_name                          = var.account
   subnet                                = local.subnet
   zone                                  = local.zone
+  extended_zone                         = var.extended_zone
   insane_mode                           = var.insane_mode
   insane_mode_az                        = local.insane_mode_az
   single_az_ha                          = var.single_az_ha
@@ -130,6 +133,7 @@ resource "aviatrix_spoke_ha_gateway" "hagw" {
   gw_size                       = local.instance_size
   subnet                        = local.ha_subnet
   zone                          = local.ha_zone
+  extended_zone                 = var.extended_zone
   availability_domain           = local.ha_availability_domain
   fault_domain                  = local.ha_fault_domain
   insane_mode                   = var.insane_mode
@@ -147,6 +151,7 @@ resource "aviatrix_spoke_ha_gateway" "additional" {
   gw_size                       = local.instance_size
   subnet                        = var.insane_mode || var.use_existing_vpc ? var.additional_group_mode_subnets[count.index] : local.group_mode_subnet_list[((count.index + 2) % length(local.group_mode_subnet_list))]
   zone                          = local.cloud != "aws" ? local.group_mode_az_list[(count.index + 2) % length(local.group_mode_az_list)] : null
+  extended_zone                 = var.extended_zone
   availability_domain           = [local.availability_domain, local.ha_availability_domain][count.index % 2]
   fault_domain                  = [local.fault_domain, local.ha_fault_domain][count.index % 2]
   insane_mode                   = var.insane_mode

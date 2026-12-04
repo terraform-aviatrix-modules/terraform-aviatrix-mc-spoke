@@ -25,6 +25,8 @@ export AVIATRIX_USERNAME="admin"
 export AVIATRIX_PASSWORD="password"
 ```
 
+The Azure test also deploys a VNet in an Azure Extended Zone, using the azurerm provider. This requires Azure credentials (for example the `ARM_SUBSCRIPTION_ID`, `ARM_TENANT_ID`, `ARM_CLIENT_ID` and `ARM_CLIENT_SECRET` environment variables) for a subscription that is allowed to use the Perth extended zone.
+
 ### Execute tests
 You can run the tests, from the root of the module by executing the following command:
 ```

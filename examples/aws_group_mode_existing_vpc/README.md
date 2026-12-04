@@ -17,7 +17,7 @@ data "aws_subnet" "example_hagw" {
 
 module "spoke_aws_1" {
   source  = "terraform-aviatrix-modules/mc-spoke/aviatrix"
-  version = "10.1.0"
+  version = "10.2.0"
 
   cloud          = "AWS"
   name           = "App1"
